@@ -111,6 +111,7 @@ const form = reactive({
   garantiaTiempo: 6,
   garantiaUnidad: 'meses',
   garantia: '6 MESES DE GARANTÍA',
+  incluirTerminos: true,
   incluirFirmas: true,
   daños: []
 })
@@ -295,6 +296,7 @@ const resetearFormulario = () => {
     garantiaTiempo: 6,
     garantiaUnidad: 'meses',
     garantia: '6 MESES DE GARANTÍA',
+    incluirTerminos: true,
     incluirFirmas: true,
     daños: []
   })
@@ -345,6 +347,7 @@ const cargarNotaParaEdicion = async (id) => {
       }
 
       form.observaciones = nota.observaciones || ''
+      form.incluirTerminos = nota.incluirTerminos !== undefined ? Boolean(nota.incluirTerminos) : true
       form.incluirFirmas = nota.incluirFirmas !== undefined ? Boolean(nota.incluirFirmas) : true
 
       if (nota.tieneGarantia !== undefined) {
@@ -945,29 +948,49 @@ onMounted(() => {
                       {{ form.garantia }}
                     </div>
 
-                    <!-- Desplegable para ver los 7 términos de garantía -->
-                    <div class="pt-2 border-t border-white/10">
-                      <button
-                        type="button"
-                        @click="mostrarTerminosGarantia = !mostrarTerminosGarantia"
-                        class="w-full flex items-center justify-between text-xs font-semibold text-yellow-400 hover:text-yellow-300 transition-colors py-1 cursor-pointer"
-                      >
-                        <span class="inline-flex items-center gap-1.5">
-                          <DocumentCheckIcon class="size-4" />
-                          <span>Términos y condiciones incluidos (7 puntos)</span>
-                        </span>
-                        <ChevronDownIcon :class="['size-4 transition-transform', mostrarTerminosGarantia ? 'rotate-180' : '']" />
-                      </button>
+                    <!-- Switch y desplegable para los 7 términos de garantía -->
+                    <div class="pt-3 border-t border-white/10 space-y-2.5">
+                      <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <DocumentCheckIcon :class="['size-4 shrink-0', form.incluirTerminos ? 'text-yellow-400' : 'text-zinc-500']" />
+                          <span :class="['text-xs font-semibold truncate', form.incluirTerminos ? 'text-zinc-200' : 'text-zinc-500']">
+                            Términos y condiciones en PDF
+                          </span>
+                        </div>
 
-                      <div v-if="mostrarTerminosGarantia" class="mt-2.5 p-3 rounded-xl bg-zinc-950/80 border border-white/5 space-y-2 text-[11px] text-zinc-300 max-h-48 overflow-y-auto leading-relaxed">
-                        <p class="text-zinc-400 italic">
-                          Para que la garantía sea válida, el cliente deberá cumplir con los siguientes puntos:
-                        </p>
-                        <ul class="space-y-1.5 list-disc list-inside text-zinc-300">
-                          <li v-for="t in terminosGarantiaLista" :key="t.punto">
-                            <strong class="text-yellow-400">{{ t.punto }}:</strong> {{ t.texto }}
-                          </li>
-                        </ul>
+                        <label class="relative inline-flex items-center gap-2 cursor-pointer select-none shrink-0">
+                          <input
+                            type="checkbox"
+                            v-model="form.incluirTerminos"
+                            class="sr-only peer"
+                          />
+                          <div class="w-9 h-5 bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-black after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white peer-checked:after:bg-black after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-yellow-500"></div>
+                          <span :class="['text-[11px] font-bold min-w-[46px]', form.incluirTerminos ? 'text-yellow-400' : 'text-zinc-500']">
+                            {{ form.incluirTerminos ? 'Activos' : 'Ocultos' }}
+                          </span>
+                        </label>
+                      </div>
+
+                      <div v-if="form.incluirTerminos">
+                        <button
+                          type="button"
+                          @click="mostrarTerminosGarantia = !mostrarTerminosGarantia"
+                          class="w-full flex items-center justify-between text-xs font-semibold text-yellow-400 hover:text-yellow-300 transition-colors py-1 cursor-pointer"
+                        >
+                          <span>Ver términos y condiciones incluidos (7 puntos)</span>
+                          <ChevronDownIcon :class="['size-4 transition-transform', mostrarTerminosGarantia ? 'rotate-180' : '']" />
+                        </button>
+
+                        <div v-if="mostrarTerminosGarantia" class="mt-2 p-3 rounded-xl bg-zinc-950/80 border border-white/5 space-y-2 text-[11px] text-zinc-300 max-h-48 overflow-y-auto leading-relaxed">
+                          <p class="text-zinc-400 italic">
+                            Para que la garantía sea válida, el cliente deberá cumplir con los siguientes puntos:
+                          </p>
+                          <ul class="space-y-1.5 list-disc list-inside text-zinc-300">
+                            <li v-for="t in terminosGarantiaLista" :key="t.punto">
+                              <strong class="text-yellow-400">{{ t.punto }}:</strong> {{ t.texto }}
+                            </li>
+                          </ul>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -980,7 +1003,11 @@ onMounted(() => {
                 </div>
 
                 <p class="text-[10px] text-zinc-500 mt-3">
-                  {{ form.tieneGarantia ? 'Se imprimirá el banner destacado y los 7 términos oficiales al pie del PDF.' : 'Se generará como nota de servicio estándar.' }}
+                  {{ !form.tieneGarantia
+                    ? 'Se generará como nota de servicio estándar.'
+                    : form.incluirTerminos
+                      ? 'Se imprimirá el banner destacado y los 7 términos oficiales al pie del PDF.'
+                      : 'Se imprimirá únicamente el banner destacado de garantía, sin los términos y condiciones.' }}
                 </p>
               </div>
 
@@ -1125,6 +1152,12 @@ onMounted(() => {
                   <InformationCircleIcon v-else class="size-3.5 text-zinc-500 shrink-0" />
                   <span :class="form.tieneGarantia ? 'text-yellow-400 font-bold truncate' : 'text-zinc-500 truncate'">
                     {{ form.tieneGarantia ? form.garantia : 'Sin garantía' }}
+                  </span>
+                </div>
+                <div v-if="form.tieneGarantia" class="mt-1 text-[10px] flex items-center gap-1.5">
+                  <DocumentCheckIcon :class="form.incluirTerminos ? 'text-yellow-400' : 'text-zinc-500'" class="size-3.5 shrink-0" />
+                  <span :class="form.incluirTerminos ? 'text-zinc-300' : 'text-zinc-500'">
+                    {{ form.incluirTerminos ? 'Términos y condiciones incluidos' : 'Sin términos y condiciones' }}
                   </span>
                 </div>
                 <div class="mt-1 text-[10px] flex items-center gap-1.5 text-zinc-400">
