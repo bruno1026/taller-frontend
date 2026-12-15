@@ -1,3 +1,4 @@
+
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -18,7 +19,7 @@ export default defineConfig(({ mode }) => {
       strictPort: true
     },
     build: {
-      outDir: fileURLToPath(new URL('../backend/public', import.meta.url)),
+      outDir: 'dist',
       emptyOutDir: true
     },
     resolve: {
