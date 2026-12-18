@@ -16,7 +16,8 @@ import {
   SparklesIcon,
   CpuChipIcon,
   DocumentTextIcon,
-  UserGroupIcon
+  UserGroupIcon,
+  ChevronDownIcon
 } from '@heroicons/vue/24/outline'
 import { StarIcon } from '@heroicons/vue/24/solid'
 import TechBackground from '../components/TechBackground.vue'
@@ -30,6 +31,34 @@ const usuario = ref(null)
 const mobileMenuOpen = ref(false)
 const categoriaFiltro = ref('todos')
 const showBackToTop = ref(false)
+const faqAbierta = ref(0)
+
+const toggleFaq = (idx) => {
+  faqAbierta.value = faqAbierta.value === idx ? -1 : idx
+}
+
+const preguntasFrecuentes = [
+  {
+    pregunta: '¿Qué modelos de autos Renault reparan en el taller?',
+    respuesta: 'Atendemos toda la gama Renault en México desde modelos 2001 hasta 2026: Duster, Kwid, Kwid E-Tech, Stepway, Sandero, Logan, Oroch, Koleos, Kangoo, Kardian, Arkana, Clio, Megane, Fluence, Scenic y Platina.'
+  },
+  {
+    pregunta: '¿Los trabajos de reparación y afinación incluyen garantía?',
+    respuesta: 'Sí. Entregamos una nota de servicio oficial con el desglose completo de refacciones, mano de obra y garantía por escrito, además de una inspección visual de 25 puntos de seguridad.'
+  },
+  {
+    pregunta: '¿Cada cuántos kilómetros se recomienda hacer la afinación y el cambio de banda de tiempo?',
+    respuesta: 'La afinación y cambio de aceite sintético se recomienda cada 10,000 kilómetros o 6 meses. El kit de distribución (banda de tiempo, poleas y bomba de agua) debe reemplazarse preventivamente cada 60,000 kilómetros o 4 años para evitar daños graves en el motor.'
+  },
+  {
+    pregunta: '¿Hacen diagnóstico por escáner si mi carro prendió el testigo Check Engine?',
+    respuesta: 'Sí. Contamos con escáner computarizado especializado para protocolos Renault que lee códigos de falla reales en motor, transmisión automática, frenos ABS, sensores de oxígeno y bolsas de aire.'
+  },
+  {
+    pregunta: '¿Dónde está ubicado el taller mecánico y cuál es el horario de atención?',
+    respuesta: 'Estamos en Avenida Talismán 3603, Col. Gertrudis Sánchez 1ra Sección, Alcaldía Gustavo A. Madero, C.P. 07460, CDMX. Atendemos de lunes a viernes de 8:00 AM a 6:00 PM y sábados de 8:00 AM a 2:00 PM.'
+  }
+]
 
 const handleScroll = () => {
   showBackToTop.value = window.scrollY > 400
@@ -207,7 +236,10 @@ onMounted(async () => {
     // 5. Catálogo de Carros
     animarEntrada('.gsap-catalogo-wrap', '.gsap-catalogo-wrap')
 
-    // 6. Contacto
+    // 6. Preguntas Frecuentes
+    animarEntrada('.gsap-faq-card', '.gsap-faq-wrap')
+
+    // 7. Contacto
     animarEntrada('.gsap-contacto-card', '.gsap-contacto-wrap')
   })
 
@@ -357,12 +389,12 @@ onUnmounted(() => {
 
           <!-- Título Hero -->
           <h1 class="gsap-hero-title text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
-            El cuidado experto que tu <span class="bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent">Renault</span> necesita.
+            Taller mecánico especializado para arreglar tu <span class="bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent">Renault</span> en CDMX.
           </h1>
 
           <!-- Descripción -->
           <p class="gsap-hero-desc mt-6 text-base sm:text-xl text-zinc-300 leading-relaxed max-w-2xl mx-auto">
-            Somos el taller mecánico independiente líder enfocado al 100% en vehículos Renault. Diagnóstico por escáner computarizado original, refacciones certificadas y total transparencia en cada reparación.
+            Reparación de autos, afinación mayor y menor, frenos, transmisiones automáticas y manuales, suspensión, kit de distribución y escaneo de motor en Gustavo A. Madero, CDMX. Refacciones certificadas y garantía por escrito.
           </p>
 
           <!-- CTAs -->
@@ -445,12 +477,12 @@ onUnmounted(() => {
       <!-- ======================================================== -->
       <section id="que-hacemos" class="gsap-pilares-wrap py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-16">
-          <h2 class="text-xs sm:text-sm font-bold tracking-widest text-yellow-400 uppercase">Nuestra Especialidad</h2>
-          <p class="mt-3 text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            ¿Qué es lo que hacemos?
-          </p>
+          <p class="text-xs sm:text-sm font-bold tracking-widest text-yellow-400 uppercase">Nuestra Especialidad</p>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Taller mecánico automotriz experto en Renault
+          </h2>
           <p class="mt-4 text-zinc-400 text-sm sm:text-base">
-            No somos un taller genérico. Dedicamos todos nuestros recursos, herramienta y experiencia exclusivamente al ecosistema automotriz Renault.
+            No somos un taller genérico. Dedicamos nuestra herramienta, escáner automotriz y más de 15 años de experiencia exclusivamente a diagnosticar y arreglar autos Renault.
           </p>
         </div>
 
@@ -480,12 +512,12 @@ onUnmounted(() => {
       <section id="servicios" class="gsap-servicios-wrap py-24 sm:py-32 border-t border-white/10 bg-zinc-900/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-xs sm:text-sm font-bold tracking-widest text-yellow-400 uppercase">Catálogo de Servicios</h2>
-            <p class="mt-3 text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Mecánica integral para tu automóvil
-            </p>
+            <p class="text-xs sm:text-sm font-bold tracking-widest text-yellow-400 uppercase">Catálogo de Servicios</p>
+            <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              Servicios de reparación de autos, afinación y mecánica general
+            </h2>
             <p class="mt-4 text-zinc-400 text-sm sm:text-base">
-              Desde servicios de rutina hasta reparaciones mayores de tren motriz con mano de obra calificada.
+              Desde cambio de aceite, afinación y frenos hasta reparación de transmisiones, clutch, suspensión y banda de tiempo con mano de obra garantizada.
             </p>
           </div>
 
@@ -528,12 +560,12 @@ onUnmounted(() => {
       <!-- ======================================================== -->
       <section id="vehiculos" class="gsap-catalogo-wrap py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="text-center max-w-3xl mx-auto mb-12">
-          <h2 class="text-xs sm:text-sm font-bold tracking-widest text-yellow-400 uppercase">Gama Atendida</h2>
-          <p class="mt-3 text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Vehículos Renault que recibimos
-          </p>
+          <p class="text-xs sm:text-sm font-bold tracking-widest text-yellow-400 uppercase">Gama Atendida</p>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Modelos Renault que reparamos y afinamos en CDMX
+          </h2>
           <p class="mt-4 text-zinc-400 text-sm sm:text-base">
-            Contamos con especificaciones técnicas, torques de apriete y diagramas eléctricos para todos estos modelos:
+            Contamos con especificaciones técnicas, torques de apriete y diagramas eléctricos para arreglar todos estos modelos Renault:
           </p>
         </div>
 
@@ -569,9 +601,9 @@ onUnmounted(() => {
               </div>
 
               <!-- Nombre del Modelo -->
-              <h4 class="text-base sm:text-lg font-extrabold text-white group-hover:text-yellow-400 transition-colors">
+              <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-yellow-400 transition-colors">
                 {{ auto.nombre }}
-              </h4>
+              </h3>
 
               <!-- Motorización y Detalles Técnicos -->
               <p class="text-[11px] sm:text-xs text-zinc-400 mt-1 line-clamp-1">
@@ -612,17 +644,60 @@ onUnmounted(() => {
       </section>
 
       <!-- ======================================================== -->
+      <!-- PREGUNTAS FRECUENTES (SEO + CONFIANZA)                   -->
+      <!-- ======================================================== -->
+      <section id="preguntas-frecuentes" class="gsap-faq-wrap py-20 sm:py-28 border-t border-white/10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs sm:text-sm font-bold tracking-widest text-yellow-400 uppercase">Dudas Comunes</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Preguntas frecuentes sobre reparación y servicio de tu auto
+          </h2>
+          <p class="mt-4 text-zinc-400 text-sm sm:text-base">
+            Resolvemos lo más consultado sobre afinaciones, escaneo Check Engine, cambio de banda de tiempo y garantía en CDMX.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <article
+            v-for="(item, idx) in preguntasFrecuentes"
+            :key="item.pregunta"
+            class="gsap-faq-card rounded-2xl bg-zinc-900/70 border border-white/10 hover:border-yellow-500/30 transition-colors overflow-hidden"
+          >
+            <button
+              type="button"
+              @click="toggleFaq(idx)"
+              :aria-expanded="faqAbierta === idx"
+              class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
+            >
+              <h3 class="text-sm sm:text-base font-bold text-white leading-snug">
+                {{ item.pregunta }}
+              </h3>
+              <ChevronDownIcon
+                :class="[
+                  'size-5 text-yellow-400 shrink-0 transition-transform duration-200',
+                  faqAbierta === idx ? 'rotate-180' : ''
+                ]"
+              />
+            </button>
+            <div v-show="faqAbierta === idx" class="px-5 sm:px-6 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-white/5 pt-3.5">
+              {{ item.respuesta }}
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
       <!-- SECCIÓN DE CONTACTO Y UBICACIÓN                          -->
       <!-- ======================================================== -->
       <section id="contacto" class="gsap-contacto-wrap py-24 sm:py-32 border-t border-white/10 bg-zinc-900/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-2xl mx-auto mb-16">
-            <h2 class="text-xs sm:text-sm font-bold tracking-widest text-yellow-400 uppercase">Visítanos o Llámanos</h2>
-            <p class="mt-3 text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Contacto directo con el taller
-            </p>
+            <p class="text-xs sm:text-sm font-bold tracking-widest text-yellow-400 uppercase">Visítanos o Llámanos</p>
+            <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              Agenda tu servicio en nuestro taller mecánico en CDMX
+            </h2>
             <p class="mt-4 text-zinc-400 text-sm sm:text-base">
-              Agenda tu cita de revisión o aclara dudas técnicas con nuestros mecánicos especialistas.
+              Agenda tu cita de revisión, afinación o diagnóstico computarizado directamente con nuestros mecánicos especialistas en Gustavo A. Madero.
             </p>
           </div>
 
@@ -635,10 +710,10 @@ onUnmounted(() => {
                     <MapPinIcon class="size-6" />
                   </div>
                   <div>
-                    <h4 class="text-base font-bold text-white">Dirección del Taller</h4>
-                    <p class="text-sm text-zinc-300 mt-1 leading-relaxed">
+                    <h3 class="text-base font-bold text-white">Dirección del Taller</h3>
+                    <address class="not-italic text-sm text-zinc-300 mt-1 leading-relaxed">
                       Avenida Talismán 3603, Col. Gertrudis Sánchez 1ra Sección, Alcaldía Gustavo A. Madero, C.P. 07460, CDMX.
-                    </p>
+                    </address>
                   </div>
                 </div>
 
@@ -647,7 +722,7 @@ onUnmounted(() => {
                     <PhoneIcon class="size-6" />
                   </div>
                   <div>
-                    <h4 class="text-base font-bold text-white">Teléfono de Atención</h4>
+                    <h3 class="text-base font-bold text-white">Teléfono de Atención</h3>
                     <p class="text-sm text-zinc-300 mt-1">
                       Llamadas y atención rápida:
                     </p>
@@ -662,7 +737,7 @@ onUnmounted(() => {
                     <ClockIcon class="size-6" />
                   </div>
                   <div>
-                    <h4 class="text-base font-bold text-white">Horarios de Servicio</h4>
+                    <h3 class="text-base font-bold text-white">Horarios de Servicio</h3>
                     <div class="text-sm text-zinc-300 mt-1 space-y-0.5">
                       <div>Lunes a Viernes: <span class="text-white font-semibold">8:00 AM – 6:00 PM</span></div>
                       <div>Sábados: <span class="text-white font-semibold">8:00 AM – 2:00 PM</span></div>
