@@ -33,7 +33,10 @@ const router = createRouter({
     meta: {
       showNavbar: false,
       showFooter: false,
-      requiresAuth: false
+      requiresAuth: false,
+      title: 'Taller Mecánico Renault en CDMX | Reparación de Autos, Afinación y Transmisiones',
+      description: 'Taller mecánico especializado en reparación de autos Renault en CDMX (Gustavo A. Madero). Afinación mayor y menor, frenos, transmisiones, escaneo de motor, kit de distribución y suspensión con garantía escrita.',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
       }
     },
     {
@@ -42,7 +45,9 @@ const router = createRouter({
       component: LoginView,
       meta: {
         showNavbar: false,
-        showFooter: false
+        showFooter: false,
+        title: 'Acceso Personal | Servicio Mecánico Renault',
+        robots: 'noindex, nofollow'
         }
     },
     {
@@ -52,7 +57,10 @@ const router = createRouter({
       meta: {
         showNavbar: false,
         showFooter: false,
-        requiresAuth: false
+        requiresAuth: false,
+        title: 'Cotizar Reparación de Auto Renault en CDMX | Contacto Taller Mecánico',
+        description: 'Cotiza gratis la afinación, frenos, transmisión, kit de distribución o escaneo para tu Renault en CDMX. Atención directa por WhatsApp y teléfono en Gustavo A. Madero.',
+        robots: 'index, follow'
       }
     },
     {
@@ -184,6 +192,42 @@ router.beforeEach((to, from, next) => {
   }
 
   next()
+})
+
+// Actualización dinámica de metadatos SEO por ruta
+const setMetaTag = (name, content) => {
+  if (!content) return
+  let tag = document.querySelector(`meta[name="${name}"]`)
+  if (!tag) {
+    tag = document.createElement('meta')
+    tag.setAttribute('name', name)
+    document.head.appendChild(tag)
+  }
+  tag.setAttribute('content', content)
+}
+
+router.afterEach((to) => {
+  const defaultTitle = 'Taller Mecánico Renault en CDMX | Reparación de Autos, Afinación y Transmisiones'
+  document.title = to.meta?.title || defaultTitle
+
+  if (to.meta?.description) {
+    setMetaTag('description', to.meta.description)
+  }
+
+  const robotsPolicy = to.meta?.robots || (to.meta?.requiresAuth ? 'noindex, nofollow' : 'noindex, nofollow')
+  setMetaTag('robots', robotsPolicy)
+
+  // Actualizar etiqueta canonical dinámicamente en rutas públicas indexables
+  if (robotsPolicy.startsWith('index')) {
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+    const cleanPath = to.path === '/' ? '/' : to.path.replace(/\/+$/, '')
+    canonical.setAttribute('href', `${window.location.origin}${cleanPath}`)
+  }
 })
 
 export default router

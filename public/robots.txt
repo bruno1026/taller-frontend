@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Allow: /contacto
+
+# Bloquear rutas privadas y administrativas del portal interno
+Disallow: /login
+Disallow: /seleccion-taller
+Disallow: /taller/
+Disallow: /historial
+Disallow: /archivos
+Disallow: /usuarios
+Disallow: /telegram
+Disallow: /profile
+Disallow: /recuperar-password
+Disallow: /reset-password/
+Disallow: /api/
+
+Sitemap: https://serviciorenault.online/sitemap.xml
