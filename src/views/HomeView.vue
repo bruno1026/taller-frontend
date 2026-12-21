@@ -31,6 +31,7 @@ const usuario = ref(null)
 const mobileMenuOpen = ref(false)
 const categoriaFiltro = ref('todos')
 const showBackToTop = ref(false)
+const isScrolled = ref(false)
 const faqAbierta = ref(0)
 
 const toggleFaq = (idx) => {
@@ -62,6 +63,7 @@ const preguntasFrecuentes = [
 
 const handleScroll = () => {
   showBackToTop.value = window.scrollY > 400
+  isScrolled.value = window.scrollY > 24
 }
 
 const scrollToTop = () => {
@@ -267,9 +269,17 @@ onUnmounted(() => {
     <TechBackground />
 
     <!-- ======================================================== -->
-    <!-- HEADER GLASSMORPHISM                                     -->
+    <!-- HEADER GLASSMORPHISM TRANSLÚCIDO                         -->
     <!-- ======================================================== -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-zinc-950/90 border-b border-white/10 transition-colors">
+    <header
+      :class="[
+        'sticky top-0 z-50 border-b transition-all duration-300 backdrop-blur-xl backdrop-saturate-150',
+        isScrolled
+          ? 'bg-zinc-950/55 border-white/15 shadow-[0_10px_35px_rgba(0,0,0,0.45)]'
+          : 'bg-zinc-950/25 border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.2)]'
+      ]"
+    >
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-yellow-400/35 to-transparent"></div>
       <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-6">
         <!-- 1. Marca y Nombre del Sistema -->
         <a href="#" class="group flex items-center min-w-0 flex-1 md:flex-initial md:gap-3.5 focus:outline-none" aria-label="Inicio">
@@ -291,25 +301,25 @@ onUnmounted(() => {
           <nav class="flex items-center gap-1 lg:gap-2">
             <a 
               href="#que-hacemos" 
-              class="h-10 px-3.5 inline-flex items-center justify-center text-sm font-medium text-zinc-300 hover:text-yellow-400 hover:bg-white/5 rounded-lg transition-colors whitespace-nowrap leading-none"
+              class="h-10 px-3.5 inline-flex items-center justify-center text-sm font-medium text-zinc-200 hover:text-yellow-400 hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap leading-none"
             >
               Qué Hacemos
             </a>
             <a 
               href="#servicios" 
-              class="h-10 px-3.5 inline-flex items-center justify-center text-sm font-medium text-zinc-300 hover:text-yellow-400 hover:bg-white/5 rounded-lg transition-colors whitespace-nowrap leading-none"
+              class="h-10 px-3.5 inline-flex items-center justify-center text-sm font-medium text-zinc-200 hover:text-yellow-400 hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap leading-none"
             >
               Servicios
             </a>
             <a 
               href="#vehiculos" 
-              class="h-10 px-3.5 inline-flex items-center justify-center text-sm font-medium text-zinc-300 hover:text-yellow-400 hover:bg-white/5 rounded-lg transition-colors whitespace-nowrap leading-none"
+              class="h-10 px-3.5 inline-flex items-center justify-center text-sm font-medium text-zinc-200 hover:text-yellow-400 hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap leading-none"
             >
               Carros que Recibimos
             </a>
             <a 
               href="#contacto" 
-              class="h-10 px-3.5 inline-flex items-center justify-center text-sm font-medium text-zinc-300 hover:text-yellow-400 hover:bg-white/5 rounded-lg transition-colors whitespace-nowrap leading-none"
+              class="h-10 px-3.5 inline-flex items-center justify-center text-sm font-medium text-zinc-200 hover:text-yellow-400 hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap leading-none"
             >
               Contacto
             </a>
@@ -330,7 +340,7 @@ onUnmounted(() => {
         <div class="flex md:hidden shrink-0">
           <button
             type="button"
-            class="p-2 sm:p-2.5 rounded-xl bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white"
+            class="p-2 sm:p-2.5 rounded-xl bg-zinc-900/50 backdrop-blur-md border border-white/15 text-zinc-200 hover:text-white"
             @click="mobileMenuOpen = true"
             aria-label="Abrir menú"
           >
@@ -341,8 +351,8 @@ onUnmounted(() => {
 
       <!-- Drawer Móvil -->
       <Dialog as="div" class="md:hidden" @close="mobileMenuOpen = false" :open="mobileMenuOpen">
-        <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" />
-        <DialogPanel class="fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-zinc-900 p-6 shadow-2xl border-l border-white/10 flex flex-col justify-between">
+        <div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" />
+        <DialogPanel class="fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-zinc-950/85 backdrop-blur-2xl p-6 shadow-2xl border-l border-white/15 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between pb-6 border-b border-white/10">
               <span class="font-bold text-white text-sm tracking-wide">SERVICIO MECÁNICO</span>
