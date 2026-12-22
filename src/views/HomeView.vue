@@ -1,7 +1,6 @@
 <script setup>
-import { ref, onMounted, onUnmounted, computed, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, computed, nextTick, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { Dialog, DialogPanel } from '@headlessui/vue'
 import {
   Bars3Icon,
   XMarkIcon,
@@ -65,6 +64,16 @@ const handleScroll = () => {
   showBackToTop.value = window.scrollY > 400
   isScrolled.value = window.scrollY > 24
 }
+
+const handleKeydown = (e) => {
+  if (e.key === 'Escape' && mobileMenuOpen.value) {
+    mobileMenuOpen.value = false
+  }
+}
+
+watch(mobileMenuOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
 
 const scrollToTop = () => {
   window.scrollTo({
@@ -245,8 +254,9 @@ onMounted(async () => {
     animarEntrada('.gsap-contacto-card', '.gsap-contacto-wrap')
   })
 
-  // Listener de scroll para el botón Back to Top
+  // Listener de scroll para el botón Back to Top y cierre por Escape
   window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('keydown', handleKeydown)
   handleScroll()
 
   // Recalcular offsets tras la renderización completa
@@ -257,6 +267,8 @@ onMounted(async () => {
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('keydown', handleKeydown)
+  document.body.style.overflow = ''
   if (gsapCtx) {
     gsapCtx.revert()
   }
@@ -273,26 +285,39 @@ onUnmounted(() => {
     <!-- ======================================================== -->
     <header
       :class="[
-        'sticky top-0 z-50 border-b transition-all duration-300 backdrop-blur-xl backdrop-saturate-150',
+        'sticky top-0 z-50 border-b transition-all duration-300 backdrop-blur-lg md:backdrop-blur-xl backdrop-saturate-150 pt-[env(safe-area-inset-top)]',
         isScrolled
           ? 'bg-zinc-950/55 border-white/15 shadow-[0_10px_35px_rgba(0,0,0,0.45)]'
           : 'bg-zinc-950/25 border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.2)]'
       ]"
     >
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-yellow-400/35 to-transparent"></div>
-      <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-6">
+      <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12 min-h-[4.5rem] sm:h-20 pt-2 pb-1.5 sm:py-0 flex items-center justify-between gap-3 sm:gap-6">
+        <!-- Botón Móvil (Izquierda y ligeramente más abajo para evitar bugs en iPhone) -->
+        <div class="flex md:hidden shrink-0 mt-1">
+          <button
+            type="button"
+            class="size-11 rounded-xl bg-zinc-900/70 border border-white/15 text-zinc-100 hover:text-yellow-400 active:scale-95 transition-transform flex items-center justify-center touch-manipulation cursor-pointer"
+            @click="mobileMenuOpen = true"
+            aria-label="Abrir menú"
+            :aria-expanded="mobileMenuOpen"
+          >
+            <Bars3Icon class="size-6" />
+          </button>
+        </div>
+
         <!-- 1. Marca y Nombre del Sistema -->
-        <a href="#" class="group flex items-center min-w-0 flex-1 md:flex-initial md:gap-3.5 focus:outline-none" aria-label="Inicio">
-          <div class="size-10 sm:size-11 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg shadow-yellow-500/20 group-hover:scale-105 transition-transform duration-200 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 86" class="size-5 sm:size-6 fill-black">
-              <path d="m52.3 43-23 43H23L0 43 22.9 0h6.5L6.5 43l19.6 36.9L45.7 43 34.3 21.5l3.3-6.1L52.3 43zM42.5 0h-6.6L13.1 43l14.7 27.6 3.2-6.1L19.6 43 39.2 6l19.6 37-22.9 43h6.6l22.8-43L42.5 0z" />
-            </svg>
-          </div>
-          <div class="flex-1 flex flex-col items-center justify-center text-center px-2 min-w-0 md:flex-initial md:items-start md:text-left md:px-0">
+        <a href="#" class="group flex items-center min-w-0 flex-1 md:flex-initial justify-end md:justify-start gap-2.5 md:gap-3.5 focus:outline-none" aria-label="Inicio">
+          <div class="flex-1 flex flex-col items-center justify-center text-center px-1 min-w-0 md:order-2 md:flex-initial md:items-start md:text-left md:px-0">
             <span class="text-white font-extrabold tracking-tight text-sm sm:text-base leading-tight truncate">
               Servicio Mecánico<span class="hidden sm:inline"> Especializado</span>
             </span>
             <span class="text-[10px] sm:text-xs text-zinc-400 font-medium tracking-wide truncate">Diagnóstico y Mantenimiento Automotriz</span>
+          </div>
+          <div class="size-10 sm:size-11 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg shadow-yellow-500/20 group-hover:scale-105 transition-transform duration-200 shrink-0 md:order-1">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 86" class="size-5 sm:size-6 fill-black">
+              <path d="m52.3 43-23 43H23L0 43 22.9 0h6.5L6.5 43l19.6 36.9L45.7 43 34.3 21.5l3.3-6.1L52.3 43zM42.5 0h-6.6L13.1 43l14.7 27.6 3.2-6.1L19.6 43 39.2 6l19.6 37-22.9 43h6.6l22.8-43L42.5 0z" />
+            </svg>
           </div>
         </a>
 
@@ -335,54 +360,74 @@ onUnmounted(() => {
             <ArrowRightIcon class="size-4" />
           </button>
         </div>
-
-        <!-- Botón Móvil -->
-        <div class="flex md:hidden shrink-0">
-          <button
-            type="button"
-            class="p-2 sm:p-2.5 rounded-xl bg-zinc-900/50 backdrop-blur-md border border-white/15 text-zinc-200 hover:text-white"
-            @click="mobileMenuOpen = true"
-            aria-label="Abrir menú"
-          >
-            <Bars3Icon class="size-5 sm:size-6" />
-          </button>
-        </div>
       </div>
 
-      <!-- Drawer Móvil -->
-      <Dialog as="div" class="md:hidden" @close="mobileMenuOpen = false" :open="mobileMenuOpen">
-        <div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" />
-        <DialogPanel class="fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-zinc-950/85 backdrop-blur-2xl p-6 shadow-2xl border-l border-white/15 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-6 border-b border-white/10">
-              <span class="font-bold text-white text-sm tracking-wide">SERVICIO MECÁNICO</span>
+      <!-- Drawer Móvil Ligero (optimizado GPU para apertura instantánea en iOS/Android) -->
+      <Teleport to="body">
+        <transition
+          enter-active-class="transition-opacity duration-200 ease-out"
+          enter-from-class="opacity-0"
+          enter-to-class="opacity-100"
+          leave-active-class="transition-opacity duration-150 ease-in"
+          leave-from-class="opacity-100"
+          leave-to-class="opacity-0"
+        >
+          <div
+            v-if="mobileMenuOpen"
+            class="fixed inset-0 z-[60] bg-black/75 md:hidden"
+            @click="mobileMenuOpen = false"
+            aria-hidden="true"
+          />
+        </transition>
+
+        <transition
+          enter-active-class="transition-transform duration-200 ease-out will-change-transform"
+          enter-from-class="-translate-x-full"
+          enter-to-class="translate-x-0"
+          leave-active-class="transition-transform duration-150 ease-in will-change-transform"
+          leave-from-class="translate-x-0"
+          leave-to-class="-translate-x-full"
+        >
+          <aside
+            v-if="mobileMenuOpen"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú de navegación"
+            class="fixed inset-y-0 left-0 z-[70] w-72 max-w-[82vw] bg-zinc-950/95 border-r border-white/15 px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-2xl flex flex-col justify-between md:hidden"
+          >
+            <div>
+              <div class="flex items-center justify-between pb-5 border-b border-white/10">
+                <span class="font-bold text-white text-sm tracking-wide">SERVICIO MECÁNICO</span>
+                <button
+                  type="button"
+                  class="size-10 rounded-xl bg-white/5 text-zinc-300 hover:text-white flex items-center justify-center touch-manipulation cursor-pointer"
+                  @click="mobileMenuOpen = false"
+                  aria-label="Cerrar menú"
+                >
+                  <XMarkIcon class="size-6" />
+                </button>
+              </div>
+              <nav class="mt-6 flex flex-col gap-2 text-base font-medium text-zinc-200">
+                <a href="#que-hacemos" @click="mobileMenuOpen = false" class="py-3 px-3 rounded-xl hover:bg-white/5 hover:text-yellow-400 active:bg-white/10 transition-colors">Qué Hacemos</a>
+                <a href="#servicios" @click="mobileMenuOpen = false" class="py-3 px-3 rounded-xl hover:bg-white/5 hover:text-yellow-400 active:bg-white/10 transition-colors">Servicios</a>
+                <a href="#vehiculos" @click="mobileMenuOpen = false" class="py-3 px-3 rounded-xl hover:bg-white/5 hover:text-yellow-400 active:bg-white/10 transition-colors">Carros que Recibimos</a>
+                <a href="#preguntas-frecuentes" @click="mobileMenuOpen = false" class="py-3 px-3 rounded-xl hover:bg-white/5 hover:text-yellow-400 active:bg-white/10 transition-colors">Preguntas Frecuentes</a>
+                <a href="#contacto" @click="mobileMenuOpen = false" class="py-3 px-3 rounded-xl hover:bg-white/5 hover:text-yellow-400 active:bg-white/10 transition-colors">Contacto</a>
+              </nav>
+            </div>
+
+            <div class="pt-5 border-t border-white/10">
               <button
-                type="button"
-                class="p-2 rounded-lg text-zinc-400 hover:text-white"
-                @click="mobileMenuOpen = false"
+                @click="usuario ? irASeleccionTaller() : irALogin(); mobileMenuOpen = false"
+                class="w-full py-3.5 rounded-xl bg-yellow-500 font-bold text-black text-center shadow-lg active:scale-[0.97] flex items-center justify-center gap-2 touch-manipulation cursor-pointer"
               >
-                <XMarkIcon class="size-6" />
+                <span>Iniciar Sesión</span>
+                <ArrowRightIcon class="size-4" />
               </button>
             </div>
-            <div class="mt-6 flex flex-col gap-4 text-base font-medium text-zinc-200">
-              <a href="#que-hacemos" @click="mobileMenuOpen = false" class="py-2 hover:text-yellow-400">Qué Hacemos</a>
-              <a href="#servicios" @click="mobileMenuOpen = false" class="py-2 hover:text-yellow-400">Servicios</a>
-              <a href="#vehiculos" @click="mobileMenuOpen = false" class="py-2 hover:text-yellow-400">Carros que Recibimos</a>
-              <a href="#contacto" @click="mobileMenuOpen = false" class="py-2 hover:text-yellow-400">Contacto</a>
-            </div>
-          </div>
-
-          <div class="pt-6 border-t border-white/10">
-            <button
-              @click="usuario ? irASeleccionTaller() : irALogin(); mobileMenuOpen = false"
-              class="w-full py-3.5 rounded-xl bg-yellow-500 font-bold text-black text-center shadow-lg active:scale-[0.97] flex items-center justify-center gap-2"
-            >
-              <span>Iniciar Sesión</span>
-              <ArrowRightIcon class="size-4" />
-            </button>
-          </div>
-        </DialogPanel>
-      </Dialog>
+          </aside>
+        </transition>
+      </Teleport>
     </header>
 
     <main>
