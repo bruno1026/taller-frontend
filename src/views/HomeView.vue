@@ -310,9 +310,9 @@ onUnmounted(() => {
         <a href="#" class="group flex items-center min-w-0 flex-1 md:flex-initial justify-end md:justify-start gap-2.5 md:gap-3.5 focus:outline-none" aria-label="Inicio">
           <div class="flex-1 flex flex-col items-center justify-center text-center px-1 min-w-0 md:order-2 md:flex-initial md:items-start md:text-left md:px-0">
             <span class="text-white font-extrabold tracking-tight text-sm sm:text-base leading-tight truncate">
-              Servicio Mecánico<span class="hidden sm:inline"> Especializado</span>
+              Servicio Renault<span class="hidden sm:inline"> CDMX</span>
             </span>
-            <span class="text-[10px] sm:text-xs text-zinc-400 font-medium tracking-wide truncate">Diagnóstico y Mantenimiento Automotriz</span>
+            <span class="text-[10px] sm:text-xs text-zinc-400 font-medium tracking-wide truncate">Taller Mecánico Especializado</span>
           </div>
           <div class="size-10 sm:size-11 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg shadow-yellow-500/20 group-hover:scale-105 transition-transform duration-200 shrink-0 md:order-1">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 86" class="size-5 sm:size-6 fill-black">
@@ -444,12 +444,12 @@ onUnmounted(() => {
 
           <!-- Título Hero -->
           <h1 class="gsap-hero-title text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
-            Taller mecánico especializado para arreglar tu <span class="bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent">Renault</span> en CDMX.
+            <span class="bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent">Servicio Renault</span> especializado para arreglar tu auto en CDMX.
           </h1>
 
           <!-- Descripción -->
           <p class="gsap-hero-desc mt-6 text-base sm:text-xl text-zinc-300 leading-relaxed max-w-2xl mx-auto">
-            Reparación de autos, afinación mayor y menor, frenos, transmisiones automáticas y manuales, suspensión, kit de distribución y escaneo de motor en Gustavo A. Madero, CDMX. Refacciones certificadas y garantía por escrito.
+            Taller mecánico especializado en Servicio Renault: afinación mayor y menor, frenos, transmisiones automáticas y manuales, sistema eléctrico, suspensión, kit de distribución y escaneo de motor en Gustavo A. Madero, CDMX.
           </p>
 
           <!-- CTAs -->

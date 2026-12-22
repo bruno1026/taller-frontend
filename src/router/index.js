@@ -34,8 +34,8 @@ const router = createRouter({
       showNavbar: false,
       showFooter: false,
       requiresAuth: false,
-      title: 'Servicio Renault CDMX | Taller Mecánico Especializado en Autos Renault',
-      description: 'Servicio Renault especializado en mecánica, sistema eléctrico, afinación, frenos, transmisiones y escaneo en CDMX (Gustavo A. Madero). Más de 15 años de experiencia y garantía escrita.',
+      title: 'Servicio Renault | Taller Mecánico Especializado en CDMX',
+      description: 'Servicio Renault en CDMX: taller mecánico especializado en afinación, sistema eléctrico, frenos, transmisiones y escaneo de motor en Gustavo A. Madero con garantía escrita.',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
       }
     },
@@ -207,7 +207,7 @@ const setMetaTag = (name, content) => {
 }
 
 router.afterEach((to) => {
-  const defaultTitle = 'Servicio Renault CDMX | Taller Mecánico Especializado en Autos Renault'
+  const defaultTitle = 'Servicio Renault | Taller Mecánico Especializado en CDMX'
   document.title = to.meta?.title || defaultTitle
 
   if (to.meta?.description) {
