@@ -34,8 +34,8 @@ const router = createRouter({
       showNavbar: false,
       showFooter: false,
       requiresAuth: false,
-      title: 'Taller Mecánico Renault en CDMX | Reparación de Autos, Afinación y Transmisiones',
-      description: 'Taller mecánico especializado en reparación de autos Renault en CDMX (Gustavo A. Madero). Afinación mayor y menor, frenos, transmisiones, escaneo de motor, kit de distribución y suspensión con garantía escrita.',
+      title: 'Servicio Renault CDMX | Taller Mecánico Especializado en Autos Renault',
+      description: 'Servicio Renault especializado en mecánica, sistema eléctrico, afinación, frenos, transmisiones y escaneo en CDMX (Gustavo A. Madero). Más de 15 años de experiencia y garantía escrita.',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
       }
     },
@@ -207,7 +207,7 @@ const setMetaTag = (name, content) => {
 }
 
 router.afterEach((to) => {
-  const defaultTitle = 'Taller Mecánico Renault en CDMX | Reparación de Autos, Afinación y Transmisiones'
+  const defaultTitle = 'Servicio Renault CDMX | Taller Mecánico Especializado en Autos Renault'
   document.title = to.meta?.title || defaultTitle
 
   if (to.meta?.description) {
