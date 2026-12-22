@@ -166,7 +166,7 @@ ${payload.mensaje ? `• Detalles / Síntomas: ${payload.mensaje}` : ''}`
     <!-- Encabezado Glassmorphism -->
     <header class="w-full px-4 sm:px-8 xl:px-12 h-16 sm:h-20 flex items-center justify-between border-b border-white/5 backdrop-blur-md bg-zinc-950/70 sticky top-0 z-40">
       <div class="flex items-center min-w-0">
-        <a @click="router.push('/')" class="group flex items-center gap-3 cursor-pointer select-none" aria-label="Inicio">
+        <a href="/" @click.prevent="router.push('/')" class="group flex items-center gap-3 cursor-pointer select-none" aria-label="Inicio Servicio Renault CDMX">
           <div class="size-9 sm:size-10 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg shadow-yellow-500/20 group-hover:scale-105 transition-transform duration-200 shrink-0">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 86" class="size-5 fill-black">
               <path d="m52.3 43-23 43H23L0 43 22.9 0h6.5L6.5 43l19.6 36.9L45.7 43 34.3 21.5l3.3-6.1L52.3 43zM42.5 0h-6.6L13.1 43l14.7 27.6 3.2-6.1L19.6 43 39.2 6l19.6 37-22.9 43h6.6l22.8-43L42.5 0z" />
@@ -205,11 +205,11 @@ ${payload.mensaje ? `• Detalles / Síntomas: ${payload.mensaje}` : ''}`
             </div>
 
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.1]">
-              Solicita tu <span class="bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent">Cotización</span> de Servicio
+              Cotiza tu <span class="bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent">Servicio Renault</span> en CDMX
             </h1>
 
             <p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
-              Explícanos qué necesita tu automóvil. Nuestro equipo especializado te responderá con un diagnóstico preliminar y un presupuesto transparente sin compromisos.
+              Explícanos qué necesita tu automóvil Renault (afinación, frenos, transmisión, sistema eléctrico o escaneo de motor). Nuestro taller mecánico en Gustavo A. Madero te responderá con un presupuesto claro y sin compromiso.
             </p>
           </div>
 
@@ -244,10 +244,10 @@ ${payload.mensaje ? `• Detalles / Síntomas: ${payload.mensaje}` : ''}`
 
             <div class="flex items-start gap-3">
               <MapPinIcon class="size-5 text-yellow-400 shrink-0 mt-0.5" />
-              <div class="text-xs text-zinc-300 leading-relaxed">
+              <address class="not-italic text-xs text-zinc-300 leading-relaxed">
                 <strong class="text-white block text-sm">Taller Talismán:</strong>
-                Av. Talismán 3603, Col. Gertrudis Sánchez 1ra Secc., GAM, CDMX.
-              </div>
+                Av. Talismán 3603, Col. Gertrudis Sánchez 1ra Secc., Gustavo A. Madero, CDMX.
+              </address>
             </div>
 
             <div class="flex items-center gap-3">

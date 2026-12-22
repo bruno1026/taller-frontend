@@ -1,0 +1,27 @@
+{
+  "name": "Servicio Renault CDMX - Taller Mecánico Especializado",
+  "short_name": "Servicio Renault",
+  "description": "Taller mecánico especializado en reparación, afinación, frenos, transmisiones, sistema eléctrico y escaneo para autos Renault en CDMX.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#eab308",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
