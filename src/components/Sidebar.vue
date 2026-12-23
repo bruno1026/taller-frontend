@@ -92,15 +92,28 @@ watch(() => route.fullPath, () => {
   mobileOpen.value = false
 })
 
+watch(mobileOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+const handleKeydown = (e) => {
+  if (e.key === 'Escape' && mobileOpen.value) {
+    mobileOpen.value = false
+  }
+}
+
 onMounted(() => {
   cargarUsuario()
   window.addEventListener('storage', cargarUsuario)
   window.addEventListener('user-updated', cargarUsuario)
+  window.addEventListener('keydown', handleKeydown)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('storage', cargarUsuario)
   window.removeEventListener('user-updated', cargarUsuario)
+  window.removeEventListener('keydown', handleKeydown)
+  document.body.style.overflow = ''
 })
 
 const esSuperAdmin = computed(() => usuario.value?.rol === 'superadmin')
@@ -160,43 +173,72 @@ const cerrarSesion = () => {
 <template>
   <div>
     <!-- 1. BARRA SUPERIOR PARA MÓVIL (PANTALLAS < LG) -->
-    <header class="lg:hidden sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-xl border-b border-white/10 h-16 px-4 flex items-center justify-between">
-      <div class="flex items-center gap-3 cursor-pointer" @click="irAInicio">
-        <div class="size-10 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-md shadow-yellow-500/20 shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 86" class="size-5 fill-black">
-            <path d="m52.3 43-23 43H23L0 43 22.9 0h6.5L6.5 43l19.6 36.9L45.7 43 34.3 21.5l3.3-6.1L52.3 43zM42.5 0h-6.6L13.1 43l14.7 27.6 3.2-6.1L19.6 43 39.2 6l19.6 37-22.9 43h6.6l22.8-43L42.5 0z" />
-          </svg>
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="text-white font-extrabold tracking-tight text-sm leading-tight truncate">
-            Servicio Renault
-          </span>
-          <span class="text-[10px] text-zinc-400 font-medium tracking-wide truncate">
-            Portal de Gestión
-          </span>
+    <header class="lg:hidden sticky top-0 z-40 bg-zinc-950/60 backdrop-blur-lg border-b border-white/10 pt-[env(safe-area-inset-top)] shadow-[0_6px_24px_rgba(0,0,0,0.35)]">
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-yellow-400/35 to-transparent"></div>
+      <div class="min-h-[4.5rem] pt-2 pb-1.5 px-4 flex items-center justify-between gap-3">
+        <!-- Botón Hamburguesa a la izquierda y ligeramente más abajo (safe-area iPhone) -->
+        <button
+          type="button"
+          @click="mobileOpen = true"
+          class="mt-1 size-11 rounded-xl bg-zinc-900/75 border border-white/15 text-zinc-100 hover:text-yellow-400 hover:border-yellow-500/40 active:scale-95 focus:outline-none transition-transform flex items-center justify-center touch-manipulation cursor-pointer shrink-0"
+          aria-label="Abrir menú de navegación"
+          :aria-expanded="mobileOpen"
+        >
+          <Bars3Icon class="size-6" />
+        </button>
+
+        <!-- Marca a la derecha en móvil -->
+        <div class="flex items-center gap-3 cursor-pointer min-w-0" @click="irAInicio">
+          <div class="flex flex-col text-right min-w-0">
+            <span class="text-white font-extrabold tracking-tight text-sm leading-tight truncate">
+              Servicio Renault
+            </span>
+            <span class="text-[10px] text-zinc-400 font-medium tracking-wide truncate">
+              Portal de Gestión
+            </span>
+          </div>
+          <div class="size-10 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-md shadow-yellow-500/20 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 86" class="size-5 fill-black">
+              <path d="m52.3 43-23 43H23L0 43 22.9 0h6.5L6.5 43l19.6 36.9L45.7 43 34.3 21.5l3.3-6.1L52.3 43zM42.5 0h-6.6L13.1 43l14.7 27.6 3.2-6.1L19.6 43 39.2 6l19.6 37-22.9 43h6.6l22.8-43L42.5 0z" />
+            </svg>
+          </div>
         </div>
       </div>
-
-      <button
-        type="button"
-        @click="mobileOpen = true"
-        class="p-2.5 rounded-xl bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white hover:border-yellow-500/40 focus:outline-none transition-colors cursor-pointer"
-        aria-label="Abrir menú de navegación"
-      >
-        <Bars3Icon class="size-6 text-zinc-200" />
-      </button>
     </header>
 
-    <!-- 2. DRAWER DESPLEGABLE PARA MÓVIL (PANTALLAS < LG) -->
-    <div v-if="mobileOpen" class="lg:hidden fixed inset-0 z-50 flex">
-      <!-- Telón de fondo con blur -->
-      <div
-        class="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
-        @click="mobileOpen = false"
-      ></div>
+    <!-- 2. DRAWER DESPLEGABLE PARA MÓVIL (GPU-OPTIMIZADO, APERTURA INSTANTÁNEA) -->
+    <Teleport to="body">
+      <transition
+        enter-active-class="transition-opacity duration-200 ease-out"
+        enter-from-class="opacity-0"
+        enter-to-class="opacity-100"
+        leave-active-class="transition-opacity duration-150 ease-in"
+        leave-from-class="opacity-100"
+        leave-to-class="opacity-0"
+      >
+        <div
+          v-if="mobileOpen"
+          class="lg:hidden fixed inset-0 z-[60] bg-black/75"
+          @click="mobileOpen = false"
+          aria-hidden="true"
+        />
+      </transition>
 
-      <!-- Contenedor Lateral Móvil -->
-      <aside class="relative w-72 max-w-[85vw] bg-zinc-950 border-r border-white/10 h-full p-5 flex flex-col justify-between shadow-2xl z-10 overflow-y-auto">
+      <transition
+        enter-active-class="transition-transform duration-200 ease-out will-change-transform"
+        enter-from-class="-translate-x-full"
+        enter-to-class="translate-x-0"
+        leave-active-class="transition-transform duration-150 ease-in will-change-transform"
+        leave-from-class="translate-x-0"
+        leave-to-class="-translate-x-full"
+      >
+        <aside
+          v-if="mobileOpen"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menú de navegación"
+          class="lg:hidden fixed inset-y-0 left-0 z-[70] w-72 max-w-[85vw] bg-zinc-950/95 border-r border-white/15 px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.25rem+env(safe-area-inset-bottom))] flex flex-col justify-between shadow-2xl overflow-y-auto"
+        >
         <div>
           <!-- Cabecera Móvil con botón cerrar -->
           <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
@@ -318,14 +360,15 @@ const cerrarSesion = () => {
           <button
             type="button"
             @click="cerrarSesion"
-            class="w-full flex items-center justify-center gap-2 p-3 rounded-2xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 text-xs font-bold transition-colors cursor-pointer"
+            class="w-full flex items-center justify-center gap-2 p-3 rounded-2xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 text-xs font-bold transition-colors cursor-pointer touch-manipulation"
           >
             <ArrowLeftOnRectangleIcon class="size-4" />
             <span>Cerrar Sesión</span>
           </button>
         </div>
       </aside>
-    </div>
+      </transition>
+    </Teleport>
 
     <!-- 3. BARRA LATERAL MODERNA DE ESCRITORIO (PANTALLAS LG+) -->
     <aside
